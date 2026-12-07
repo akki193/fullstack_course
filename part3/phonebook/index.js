@@ -2,10 +2,14 @@
 
 const express = require("express")
 const morgan = require("morgan")
+const cors = require('cors')
 
 const app = express()
 
+
 app.use(express.json())
+app.use(cors())
+app.use(express.static('dist'))
 
 app.use(morgan((tokens, req, res) => {
   return [
@@ -115,7 +119,7 @@ app.post('/api/persons', (request, response) => {
   }
 })
 
-const PORT = 3001
+const PORT = 3001 || process.env.PORT
 app.listen(PORT, () => {
   console.log(`Server is running at port ${PORT}`)
   
